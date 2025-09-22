@@ -1,9 +1,11 @@
-import { NextResponse } from 'next/server'
+import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { Product } from '@/types'
 import productsData from '../../../../data/products-demo.json'
 
-export async function GET() {
+export async function GET(request: NextRequest) {
+  const { searchParams } = new URL(request.url)
+  const searchQuery = searchParams.get('q')
   try {
     console.log('API: Attempting to fetch products from database...')
     
@@ -42,7 +44,20 @@ export async function GET() {
     })
     
     console.log('API: Successfully formatted products from database')
-    return NextResponse.json(formattedProducts)
+    
+    // Apply search filter if query provided
+    let filteredProducts = formattedProducts
+    if (searchQuery) {
+      const query = searchQuery.toLowerCase()
+      filteredProducts = formattedProducts.filter(product => 
+        product.title.toLowerCase().includes(query) ||
+        product.category.toLowerCase().includes(query) ||
+        (product.description && product.description.toLowerCase().includes(query))
+      )
+      console.log(`API: Filtered ${filteredProducts.length} products for query: ${searchQuery}`)
+    }
+    
+    return NextResponse.json(filteredProducts)
   } catch (error) {
     console.warn('API: Database error, falling back to JSON data:', error)
     
@@ -55,7 +70,20 @@ export async function GET() {
       }))
       
       console.log(`API: Returning ${jsonProducts.length} products from JSON fallback`)
-      return NextResponse.json(jsonProducts)
+      
+      // Apply search filter to JSON data as well
+      let filteredJsonProducts = jsonProducts
+      if (searchQuery) {
+        const query = searchQuery.toLowerCase()
+        filteredJsonProducts = jsonProducts.filter(product => 
+          product.title.toLowerCase().includes(query) ||
+          product.category.toLowerCase().includes(query) ||
+          (product.description && product.description.toLowerCase().includes(query))
+        )
+        console.log(`API: Filtered ${filteredJsonProducts.length} JSON products for query: ${searchQuery}`)
+      }
+      
+      return NextResponse.json(filteredJsonProducts)
     } catch (jsonError) {
       console.error('API: JSON fallback also failed:', jsonError)
       return NextResponse.json(
