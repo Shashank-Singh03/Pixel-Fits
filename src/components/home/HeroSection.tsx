@@ -2,9 +2,18 @@
 
 import { motion } from 'framer-motion'
 import { ArrowRight, Sparkles } from 'lucide-react'
+import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import HeroSlideshow from './HeroSlideshow'
 
 export default function HeroSection() {
+  const router = useRouter()
+
+  const handleAIRecommendations = () => {
+    // For now, navigate to style analyzer since we don't have chat bubble context
+    router.push('/style-analyzer')
+  }
+
   return (
     <section className="relative h-screen flex items-center justify-center overflow-hidden">
       {/* Hero Slideshow Background */}
@@ -53,18 +62,23 @@ export default function HeroSection() {
           transition={{ delay: 0.5, duration: 0.8 }}
           className="flex flex-col sm:flex-row gap-4 justify-center items-center"
         >
-          <motion.button
+          <motion.div
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-4 rounded-lg font-semibold text-lg flex items-center space-x-2 transition-colors shadow-lg"
           >
-            <span>Explore Collection</span>
-            <ArrowRight className="h-5 w-5" />
-          </motion.button>
+            <Link
+              href="/evergreen"
+              className="bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-4 rounded-lg font-semibold text-lg flex items-center space-x-2 transition-colors shadow-lg inline-block"
+            >
+              <span>Explore Collection</span>
+              <ArrowRight className="h-5 w-5" />
+            </Link>
+          </motion.div>
           
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
+            onClick={handleAIRecommendations}
             className="border-2 border-white text-white hover:bg-white hover:text-gray-900 px-8 py-4 rounded-lg font-semibold text-lg transition-colors"
           >
             Get AI Recommendations
