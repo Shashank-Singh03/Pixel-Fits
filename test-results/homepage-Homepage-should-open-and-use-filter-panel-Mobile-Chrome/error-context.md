@@ -1,0 +1,187 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - navigation [ref=e3]:
+      - generic [ref=e5]:
+        - generic [ref=e6]:
+          - button "Toggle menu" [ref=e7]:
+            - img [ref=e8]
+          - generic [ref=e9] [cursor=pointer]: Pixel Fits
+        - generic [ref=e11]:
+          - generic:
+            - img
+          - textbox "Search for products..." [ref=e12]
+        - generic [ref=e13]:
+          - button "Wishlist" [ref=e14]:
+            - img [ref=e15]
+          - button "Shopping cart" [ref=e17]:
+            - img [ref=e18]
+          - button "Profile" [ref=e22]:
+            - img [ref=e23]
+    - main [ref=e26]:
+      - generic [ref=e31]:
+        - generic [ref=e32]:
+          - generic:
+            - generic: AI-Powered Fashion
+        - heading "Your Style. Perfectly Fitted." [level=1] [ref=e33]:
+          - text: Your Style.
+          - generic [ref=e34]: Perfectly Fitted.
+        - paragraph [ref=e35]: Discover the perfect outfit for every occasion with our AI-powered recommendations. Get personalized suggestions based on weather, skin tone, and your unique style.
+        - generic [ref=e36]:
+          - button "Explore Collection" [ref=e37]:
+            - generic [ref=e38]: Explore Collection
+            - img [ref=e39]
+          - button "Get AI Recommendations" [ref=e41]
+        - generic [ref=e42]:
+          - generic [ref=e43]:
+            - generic [ref=e44]: 20+
+            - generic [ref=e45]: Categories
+          - generic [ref=e46]:
+            - generic [ref=e47]: AI
+            - generic [ref=e48]: Powered
+          - generic [ref=e49]:
+            - generic [ref=e50]: 100%
+            - generic [ref=e51]: Personalized
+      - generic [ref=e57]:
+        - generic [ref=e58]:
+          - heading "All Products" [level=2] [ref=e59]
+          - paragraph [ref=e60]: Discover our complete collection
+        - button "Filters" [active] [ref=e61]:
+          - img [ref=e62]
+          - generic [ref=e65]: Filters
+      - generic [ref=e79]:
+        - generic [ref=e80]:
+          - generic [ref=e81]:
+            - img [ref=e82]
+            - heading "Filters" [level=2] [ref=e84]
+          - button [ref=e85]:
+            - img [ref=e86]
+        - generic [ref=e90]:
+          - generic [ref=e91]:
+            - generic [ref=e92]:
+              - img [ref=e93]
+              - generic [ref=e96]: Mumbai
+            - generic [ref=e97]: ☀️
+          - generic [ref=e98]:
+            - generic [ref=e99]:
+              - generic [ref=e100]: 28°C
+              - generic [ref=e101]: Sunny with clear skies
+            - generic [ref=e102]:
+              - generic [ref=e103]: Weather Category
+              - generic [ref=e104]: Hot
+          - generic [ref=e105]: Perfect weather for hot clothing!
+        - generic [ref=e106]:
+          - heading "Category" [level=3] [ref=e107]
+          - generic [ref=e108]:
+            - generic [ref=e109]:
+              - radio "Men" [ref=e110]
+              - generic [ref=e111]: Men
+            - generic [ref=e112]:
+              - radio "Women" [ref=e113]
+              - generic [ref=e114]: Women
+            - generic [ref=e115]:
+              - radio "Kids" [ref=e116]
+              - generic [ref=e117]: Kids
+        - generic [ref=e118]:
+          - heading "Skin Tone" [level=3] [ref=e119]
+          - generic [ref=e120]:
+            - generic [ref=e121]:
+              - radio "Fair" [ref=e122]
+              - generic [ref=e123]: Fair
+            - generic [ref=e124]:
+              - radio "Wheatish" [ref=e125]
+              - generic [ref=e126]: Wheatish
+            - generic [ref=e127]:
+              - radio "Brown" [ref=e128]
+              - generic [ref=e129]: Brown
+            - generic [ref=e130]:
+              - radio "Dark" [ref=e131]
+              - generic [ref=e132]: Dark
+        - generic [ref=e133]:
+          - heading "Height" [level=3] [ref=e134]
+          - generic [ref=e135]:
+            - generic [ref=e136]:
+              - radio "Short" [ref=e137]
+              - generic [ref=e138]: Short
+            - generic [ref=e139]:
+              - radio "Medium" [ref=e140]
+              - generic [ref=e141]: Medium
+            - generic [ref=e142]:
+              - radio "Tall" [ref=e143]
+              - generic [ref=e144]: Tall
+        - generic [ref=e145]:
+          - heading "Weather" [level=3] [ref=e146]
+          - generic [ref=e147]:
+            - generic [ref=e148]:
+              - radio "Hot" [ref=e149]
+              - generic [ref=e150]: Hot
+            - generic [ref=e151]:
+              - radio "Mild" [ref=e152]
+              - generic [ref=e153]: Mild
+            - generic [ref=e154]:
+              - radio "Cold" [ref=e155]
+              - generic [ref=e156]: Cold
+        - generic [ref=e158]:
+          - checkbox "Show only Evergreen items" [ref=e159]
+          - generic [ref=e160]: Show only Evergreen items
+        - generic [ref=e161]:
+          - button "Reset" [ref=e162]:
+            - img [ref=e163]
+            - generic [ref=e166]: Reset
+          - button "Apply Filters" [ref=e167]
+    - contentinfo [ref=e168]:
+      - generic [ref=e169]:
+        - generic [ref=e170]:
+          - generic [ref=e171]:
+            - generic [ref=e172]:
+              - heading "Pixel Fits" [level=3] [ref=e173]
+              - paragraph [ref=e174]: Your Style. Perfectly Fitted.
+            - paragraph [ref=e175]: Discover the perfect fit for every occasion with our AI-powered fashion recommendations. From casual wear to formal attire, we help you look your best.
+          - generic [ref=e176]:
+            - heading "Quick Links" [level=4] [ref=e177]
+            - list [ref=e178]:
+              - listitem [ref=e179]:
+                - link "About Us" [ref=e180] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=e181]:
+                - link "Contact Us" [ref=e182] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=e183]:
+                - link "Size Guide" [ref=e184] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=e185]:
+                - link "Shipping Info" [ref=e186] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=e187]:
+                - link "Returns" [ref=e188] [cursor=pointer]:
+                  - /url: "#"
+          - generic [ref=e189]:
+            - heading "Contact" [level=4] [ref=e190]
+            - generic [ref=e191]:
+              - generic [ref=e192]:
+                - img [ref=e193]
+                - generic [ref=e196]: support@pixelfits.com
+              - generic [ref=e197]:
+                - img [ref=e198]
+                - generic [ref=e200]: +91 98765 43210
+            - generic [ref=e201]:
+              - heading "Follow Us" [level=5] [ref=e202]
+              - generic [ref=e203]:
+                - link "Facebook" [ref=e204] [cursor=pointer]:
+                  - /url: "#"
+                  - img [ref=e205] [cursor=pointer]
+                - link "Twitter" [ref=e207] [cursor=pointer]:
+                  - /url: "#"
+                  - img [ref=e208] [cursor=pointer]
+                - link "Instagram" [ref=e210] [cursor=pointer]:
+                  - /url: "#"
+                  - img [ref=e211] [cursor=pointer]
+        - paragraph [ref=e215]: © 2025 Pixel Fits. All rights reserved.
+    - button "Open AI chat" [ref=e217]:
+      - img [ref=e218]
+  - button "Open Next.js Dev Tools" [ref=e225] [cursor=pointer]:
+    - img [ref=e226] [cursor=pointer]
+  - alert [ref=e229]
+```

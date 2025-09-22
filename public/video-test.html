@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Video Test - Pixel Fits</title>
+    <style>
+        body { margin: 0; padding: 20px; background: #000; color: white; }
+        video { width: 100%; max-width: 800px; height: auto; margin: 20px 0; border: 2px solid #fff; }
+        .test-section { margin: 40px 0; padding: 20px; border: 1px solid #333; }
+        h1, h2 { color: #ff7f00; }
+    </style>
+</head>
+<body>
+    <h1>Pixel Fits Video Test</h1>
+    
+    <div class="test-section">
+        <h2>Test 1: Direct Video Access</h2>
+        <p>Testing if video files are accessible:</p>
+        <video controls>
+            <source src="/videos/slide1.mp4" type="video/mp4">
+            Video 1 not supported
+        </video>
+    </div>
+    
+    <div class="test-section">
+        <h2>Test 2: Autoplay Video (like slideshow)</h2>
+        <p>Testing autoplay behavior:</p>
+        <video autoplay muted loop playsInline>
+            <source src="/videos/slide2.mp4" type="video/mp4">
+            Video 2 not supported
+        </video>
+    </div>
+    
+    <div class="test-section">
+        <h2>Test 3: All Videos</h2>
+        <p>Testing all three videos:</p>
+        <video controls>
+            <source src="/videos/slide1.mp4" type="video/mp4">
+        </video>
+        <video controls>
+            <source src="/videos/slide2.mp4" type="video/mp4">
+        </video>
+        <video controls>
+            <source src="/videos/slide3.mp4" type="video/mp4">
+        </video>
+    </div>
+    
+    <div class="test-section">
+        <h2>Debug Info</h2>
+        <p>Check browser console for any errors</p>
+        <p>Check Network tab to see if video files are being requested</p>
+    </div>
+</body>
+</html>

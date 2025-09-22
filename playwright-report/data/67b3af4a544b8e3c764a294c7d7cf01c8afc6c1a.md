@@ -1,0 +1,140 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - navigation [ref=e3]:
+      - generic [ref=e5]:
+        - generic [ref=e6]:
+          - button "Toggle menu" [ref=e7]:
+            - img [ref=e8]
+          - generic [ref=e12] [cursor=pointer]: Pixel Fits
+        - generic [ref=e14]:
+          - generic:
+            - img
+          - textbox "Search for products..." [ref=e15]
+        - generic [ref=e16]:
+          - button "Wishlist" [ref=e17]:
+            - img [ref=e18]
+          - button "Shopping cart" [ref=e20]:
+            - img [ref=e21]
+          - button "Profile" [ref=e25]:
+            - img [ref=e26]
+    - main [ref=e29]:
+      - generic [ref=e34]:
+        - generic [ref=e36]:
+          - img [ref=e37]
+          - generic [ref=e42]: AI-Powered Fashion
+        - heading "Your Style. Perfectly Fitted." [level=1] [ref=e43]:
+          - text: Your Style.
+          - generic [ref=e44]: Perfectly Fitted.
+        - paragraph [ref=e45]: Discover the perfect outfit for every occasion with our AI-powered recommendations. Get personalized suggestions based on weather, skin tone, and your unique style.
+        - generic [ref=e46]:
+          - button "Explore Collection" [ref=e47]:
+            - generic [ref=e48]: Explore Collection
+            - img [ref=e49]
+          - button "Get AI Recommendations" [ref=e52]
+        - generic [ref=e53]:
+          - generic [ref=e54]:
+            - generic [ref=e55]: 20+
+            - generic [ref=e56]: Categories
+          - generic [ref=e57]:
+            - generic [ref=e58]: AI
+            - generic [ref=e59]: Powered
+          - generic [ref=e60]:
+            - generic [ref=e61]: 100%
+            - generic [ref=e62]: Personalized
+      - generic [ref=e67]:
+        - generic [ref=e68]:
+          - generic [ref=e69]:
+            - img [ref=e70]
+            - generic [ref=e72]: Evergreen Collection
+          - heading "Timeless Pieces for Every Wardrobe" [level=2] [ref=e73]
+          - paragraph [ref=e74]: Discover our curated collection of evergreen fashion pieces that never go out of style. These versatile items are perfect for any occasion and any season.
+        - button "View All Evergreen Items" [ref=e76]:
+          - generic [ref=e77]: View All Evergreen Items
+          - img [ref=e78]
+      - generic [ref=e82]:
+        - generic [ref=e83]:
+          - generic [ref=e84]:
+            - heading "All Products" [level=2] [ref=e85]
+            - paragraph [ref=e86]: Discover our complete collection
+          - button "Filters" [ref=e87]:
+            - img [ref=e88]
+            - generic [ref=e90]: Filters
+        - generic [ref=e93]:
+          - generic [ref=e94]: No products found
+          - paragraph [ref=e95]: Try adjusting your filters
+    - contentinfo [ref=e96]:
+      - generic [ref=e97]:
+        - generic [ref=e98]:
+          - generic [ref=e99]:
+            - generic [ref=e100]:
+              - heading "Pixel Fits" [level=3] [ref=e101]
+              - paragraph [ref=e102]: Your Style. Perfectly Fitted.
+            - paragraph [ref=e103]: Discover the perfect fit for every occasion with our AI-powered fashion recommendations. From casual wear to formal attire, we help you look your best.
+          - generic [ref=e104]:
+            - heading "Quick Links" [level=4] [ref=e105]
+            - list [ref=e106]:
+              - listitem [ref=e107]:
+                - link "About Us" [ref=e108] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=e109]:
+                - link "Contact Us" [ref=e110] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=e111]:
+                - link "Size Guide" [ref=e112] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=e113]:
+                - link "Shipping Info" [ref=e114] [cursor=pointer]:
+                  - /url: "#"
+              - listitem [ref=e115]:
+                - link "Returns" [ref=e116] [cursor=pointer]:
+                  - /url: "#"
+          - generic [ref=e117]:
+            - heading "Contact" [level=4] [ref=e118]
+            - generic [ref=e119]:
+              - generic [ref=e120]:
+                - img [ref=e121]
+                - generic [ref=e124]: support@pixelfits.com
+              - generic [ref=e125]:
+                - img [ref=e126]
+                - generic [ref=e128]: +91 98765 43210
+            - generic [ref=e129]:
+              - heading "Follow Us" [level=5] [ref=e130]
+              - generic [ref=e131]:
+                - link "Facebook" [ref=e132] [cursor=pointer]:
+                  - /url: "#"
+                  - img [ref=e133] [cursor=pointer]
+                - link "Twitter" [ref=e135] [cursor=pointer]:
+                  - /url: "#"
+                  - img [ref=e136] [cursor=pointer]
+                - link "Instagram" [ref=e138] [cursor=pointer]:
+                  - /url: "#"
+                  - img [ref=e139] [cursor=pointer]
+        - paragraph [ref=e144]: © 2025 Pixel Fits. All rights reserved.
+    - generic [ref=e145]:
+      - generic [ref=e146]:
+        - generic [ref=e147]:
+          - img [ref=e148]
+          - generic [ref=e155]: AI Assistant
+        - button "Close chat" [ref=e156]:
+          - img [ref=e157]
+      - paragraph [ref=e163]: Hi! I'm your AI fashion assistant. I can help you find the perfect outfit based on your preferences, weather, and style. What would you like to know?
+      - generic [ref=e165]:
+        - textbox "Type your message..." [active] [ref=e166]: Hello
+        - button [ref=e167]:
+          - img [ref=e168]
+  - generic [ref=e175] [cursor=pointer]:
+    - button "Open Next.js Dev Tools" [ref=e176] [cursor=pointer]:
+      - img [ref=e177] [cursor=pointer]
+    - generic [ref=e181] [cursor=pointer]:
+      - button "Open issues overlay" [ref=e182] [cursor=pointer]:
+        - generic [ref=e183] [cursor=pointer]:
+          - generic [ref=e184] [cursor=pointer]: "0"
+          - generic [ref=e185] [cursor=pointer]: "1"
+        - generic [ref=e186] [cursor=pointer]: Issue
+      - button "Collapse issues badge" [ref=e187] [cursor=pointer]:
+        - img [ref=e188] [cursor=pointer]
+  - alert [ref=e190]
+```

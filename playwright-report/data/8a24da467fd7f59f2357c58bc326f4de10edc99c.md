@@ -1,0 +1,99 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e6] [cursor=pointer]:
+    - button "Open Next.js Dev Tools" [ref=e7] [cursor=pointer]:
+      - img [ref=e8] [cursor=pointer]
+    - generic [ref=e13] [cursor=pointer]:
+      - button "Open issues overlay" [ref=e14] [cursor=pointer]:
+        - generic [ref=e15] [cursor=pointer]:
+          - generic [ref=e16] [cursor=pointer]: "1"
+          - generic [ref=e17] [cursor=pointer]: "2"
+        - generic [ref=e18] [cursor=pointer]:
+          - text: Issue
+          - generic [ref=e19] [cursor=pointer]: s
+      - button "Collapse issues badge" [ref=e20] [cursor=pointer]:
+        - img [ref=e21] [cursor=pointer]
+  - alert [ref=e23]
+  - generic [ref=e24]:
+    - navigation [ref=e25]:
+      - generic [ref=e27]:
+        - generic [ref=e28]:
+          - button "Toggle menu" [ref=e29]:
+            - img [ref=e30]
+          - generic [ref=e31] [cursor=pointer]: Pixel Fits
+        - generic [ref=e33]:
+          - generic:
+            - img
+          - textbox "Search for products..." [ref=e34]
+        - generic [ref=e35]:
+          - button "Wishlist" [ref=e36]:
+            - img [ref=e37]
+          - button "Shopping cart" [ref=e39]:
+            - img [ref=e40]
+          - button "Profile" [ref=e44]:
+            - img [ref=e45]
+    - main [ref=e48]:
+      - generic [ref=e50]:
+        - generic [ref=e51]:
+          - generic [ref=e52]:
+            - heading "Evergreen Collection" [level=1] [ref=e53]
+            - paragraph [ref=e54]: Timeless pieces that never go out of style
+          - button "Filters" [ref=e55]:
+            - img [ref=e56]
+            - generic [ref=e58]: Filters
+        - generic [ref=e61]:
+          - generic [ref=e62]: No products found
+          - paragraph [ref=e63]: Try adjusting your filters
+    - contentinfo [ref=e64]:
+      - generic [ref=e65]:
+        - generic [ref=e66]:
+          - generic [ref=e67]:
+            - generic [ref=e68]:
+              - heading "Pixel Fits" [level=3] [ref=e69]
+              - paragraph [ref=e70]: Your Style. Perfectly Fitted.
+            - paragraph [ref=e71]: Discover the perfect fit for every occasion with our AI-powered fashion recommendations. From casual wear to formal attire, we help you look your best.
+          - generic [ref=e72]:
+            - heading "Quick Links" [level=4] [ref=e73]
+            - list [ref=e74]:
+              - listitem [ref=e75]:
+                - link "About Us" [ref=e76]:
+                  - /url: "#"
+              - listitem [ref=e77]:
+                - link "Contact Us" [ref=e78]:
+                  - /url: "#"
+              - listitem [ref=e79]:
+                - link "Size Guide" [ref=e80]:
+                  - /url: "#"
+              - listitem [ref=e81]:
+                - link "Shipping Info" [ref=e82]:
+                  - /url: "#"
+              - listitem [ref=e83]:
+                - link "Returns" [ref=e84]:
+                  - /url: "#"
+          - generic [ref=e85]:
+            - heading "Contact" [level=4] [ref=e86]
+            - generic [ref=e87]:
+              - generic [ref=e88]:
+                - img [ref=e89]
+                - generic [ref=e92]: support@pixelfits.com
+              - generic [ref=e93]:
+                - img [ref=e94]
+                - generic [ref=e96]: +91 98765 43210
+            - generic [ref=e97]:
+              - heading "Follow Us" [level=5] [ref=e98]
+              - generic [ref=e99]:
+                - link "Facebook" [ref=e100]:
+                  - /url: "#"
+                  - img [ref=e101]
+                - link "Twitter" [ref=e103]:
+                  - /url: "#"
+                  - img [ref=e104]
+                - link "Instagram" [ref=e106]:
+                  - /url: "#"
+                  - img [ref=e107]
+        - paragraph [ref=e111]: © 2025 Pixel Fits. All rights reserved.
+    - button "Open AI chat" [ref=e113]:
+      - img [ref=e114]
+```

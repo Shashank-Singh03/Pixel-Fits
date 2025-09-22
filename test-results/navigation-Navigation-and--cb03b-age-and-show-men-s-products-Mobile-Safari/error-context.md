@@ -1,0 +1,141 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - navigation [ref=e3]:
+      - generic [ref=e5]:
+        - generic [ref=e6]:
+          - button "Toggle menu" [active] [ref=e7]:
+            - img [ref=e8]
+          - generic [ref=e9] [cursor=pointer]: Pixel Fits
+        - generic [ref=e11]:
+          - generic:
+            - img
+          - textbox "Search for products..." [ref=e12]
+        - generic [ref=e13]:
+          - button "Wishlist" [ref=e14]:
+            - img [ref=e15]
+          - button "Shopping cart" [ref=e17]:
+            - img [ref=e18]
+          - button "Profile" [ref=e22]:
+            - img [ref=e23]
+    - generic [ref=e28]:
+      - generic [ref=e29]:
+        - heading "Categories" [level=2] [ref=e30]
+        - button "Close menu" [ref=e31]:
+          - img [ref=e32]
+      - navigation [ref=e35]:
+        - list [ref=e36]:
+          - listitem [ref=e37]:
+            - link "Men" [ref=e38]:
+              - /url: /men
+              - generic [ref=e39] [cursor=pointer]:
+                - img [ref=e40] [cursor=pointer]
+                - generic [ref=e45] [cursor=pointer]: Men
+          - listitem [ref=e46]:
+            - link "Women" [ref=e47]:
+              - /url: /women
+              - generic [ref=e48] [cursor=pointer]:
+                - img [ref=e49] [cursor=pointer]
+                - generic [ref=e54] [cursor=pointer]: Women
+          - listitem [ref=e55]:
+            - link "Kids" [ref=e56]:
+              - /url: /kids
+              - generic [ref=e57] [cursor=pointer]:
+                - img [ref=e58] [cursor=pointer]
+                - generic [ref=e61] [cursor=pointer]: Kids
+          - listitem [ref=e62]:
+            - link "Evergreen" [ref=e63]:
+              - /url: /evergreen
+              - generic [ref=e64] [cursor=pointer]:
+                - img [ref=e65] [cursor=pointer]
+                - generic [ref=e67] [cursor=pointer]: Evergreen
+      - generic [ref=e69]:
+        - paragraph [ref=e70]: Pixel Fits
+        - paragraph [ref=e71]: Your Style. Perfectly Fitted.
+    - main [ref=e72]:
+      - generic [ref=e77]:
+        - generic [ref=e79]:
+          - img [ref=e80]
+          - generic [ref=e83]: AI-Powered Fashion
+        - heading "Your Style. Perfectly Fitted." [level=1] [ref=e84]:
+          - text: Your Style.
+          - generic [ref=e85]: Perfectly Fitted.
+        - paragraph [ref=e86]: Discover the perfect outfit for every occasion with our AI-powered recommendations. Get personalized suggestions based on weather, skin tone, and your unique style.
+        - generic [ref=e87]:
+          - button "Explore Collection" [ref=e88]:
+            - generic [ref=e89]: Explore Collection
+            - img [ref=e90]
+          - button "Get AI Recommendations" [ref=e92]
+        - generic [ref=e93]:
+          - generic [ref=e94]:
+            - generic [ref=e95]: 20+
+            - generic [ref=e96]: Categories
+          - generic [ref=e97]:
+            - generic [ref=e98]: AI
+            - generic [ref=e99]: Powered
+          - generic [ref=e100]:
+            - generic [ref=e101]: 100%
+            - generic [ref=e102]: Personalized
+      - generic [ref=e108]:
+        - generic [ref=e109]:
+          - heading "All Products" [level=2] [ref=e110]
+          - paragraph [ref=e111]: Discover our complete collection
+        - button "Filters" [ref=e112]:
+          - img [ref=e113]
+          - generic [ref=e115]: Filters
+    - contentinfo [ref=e127]:
+      - generic [ref=e128]:
+        - generic [ref=e129]:
+          - generic [ref=e130]:
+            - generic [ref=e131]:
+              - heading "Pixel Fits" [level=3] [ref=e132]
+              - paragraph [ref=e133]: Your Style. Perfectly Fitted.
+            - paragraph [ref=e134]: Discover the perfect fit for every occasion with our AI-powered fashion recommendations. From casual wear to formal attire, we help you look your best.
+          - generic [ref=e135]:
+            - heading "Quick Links" [level=4] [ref=e136]
+            - list [ref=e137]:
+              - listitem [ref=e138]:
+                - link "About Us" [ref=e139]:
+                  - /url: "#"
+              - listitem [ref=e140]:
+                - link "Contact Us" [ref=e141]:
+                  - /url: "#"
+              - listitem [ref=e142]:
+                - link "Size Guide" [ref=e143]:
+                  - /url: "#"
+              - listitem [ref=e144]:
+                - link "Shipping Info" [ref=e145]:
+                  - /url: "#"
+              - listitem [ref=e146]:
+                - link "Returns" [ref=e147]:
+                  - /url: "#"
+          - generic [ref=e148]:
+            - heading "Contact" [level=4] [ref=e149]
+            - generic [ref=e150]:
+              - generic [ref=e151]:
+                - img [ref=e152]
+                - generic [ref=e155]: support@pixelfits.com
+              - generic [ref=e156]:
+                - img [ref=e157]
+                - generic [ref=e159]: +91 98765 43210
+            - generic [ref=e160]:
+              - heading "Follow Us" [level=5] [ref=e161]
+              - generic [ref=e162]:
+                - link "Facebook" [ref=e163]:
+                  - /url: "#"
+                  - img [ref=e164]
+                - link "Twitter" [ref=e166]:
+                  - /url: "#"
+                  - img [ref=e167]
+                - link "Instagram" [ref=e169]:
+                  - /url: "#"
+                  - img [ref=e170]
+        - paragraph [ref=e174]: © 2025 Pixel Fits. All rights reserved.
+    - button "Open AI chat" [ref=e176]:
+      - img [ref=e177]
+  - button "Open Next.js Dev Tools" [ref=e184] [cursor=pointer]:
+    - img [ref=e185] [cursor=pointer]
+  - alert [ref=e190]
+```

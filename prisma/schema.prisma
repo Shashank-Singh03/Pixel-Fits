@@ -1,0 +1,26 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Product {
+  id          Int      @id @default(autoincrement())
+  title       String
+  category    String   // Men, Women, Kids
+  evergreen   Boolean  @default(false)
+  skinTones   String   // JSON string: ["Fair", "Wheatish", "Brown", "Dark"]
+  heights     String   // JSON string: ["Short", "Medium", "Tall"]
+  weatherTags String   // JSON string: ["Hot", "Mild", "Cold"]
+  imageUrl    String
+  price       Float?
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
