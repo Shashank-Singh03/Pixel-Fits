@@ -3,6 +3,8 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Menu, Search, ShoppingCart, Heart, User, Sparkles } from 'lucide-react'
+import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 
 interface NavbarProps {
   onMenuToggle: () => void
@@ -10,6 +12,20 @@ interface NavbarProps {
 
 export default function Navbar({ onMenuToggle }: NavbarProps) {
   const [searchQuery, setSearchQuery] = useState('')
+  const router = useRouter()
+
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (searchQuery.trim()) {
+      router.push(`/search?q=${encodeURIComponent(searchQuery.trim())}`)
+    }
+  }
+
+  const handleSearchClick = () => {
+    if (searchQuery.trim()) {
+      router.push(`/search?q=${encodeURIComponent(searchQuery.trim())}`)
+    }
+  }
 
   return (
     <motion.nav
@@ -43,7 +59,7 @@ export default function Navbar({ onMenuToggle }: NavbarProps) {
 
           {/* Center - Search */}
           <div className="flex-1 max-w-lg mx-8">
-            <div className="relative">
+            <form onSubmit={handleSearchSubmit} className="relative">
               <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                 <Search className="h-5 w-5 text-gray-400" />
               </div>
@@ -52,9 +68,23 @@ export default function Navbar({ onMenuToggle }: NavbarProps) {
                 placeholder="Search for products..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-md leading-5 bg-white placeholder-gray-500 focus:outline-none focus:placeholder-gray-400 focus:ring-1 focus:ring-orange-500 focus:border-orange-500 sm:text-sm"
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    handleSearchSubmit(e)
+                  }
+                }}
+                className="block w-full pl-10 pr-12 py-2 border border-gray-300 rounded-md leading-5 bg-white placeholder-gray-500 focus:outline-none focus:placeholder-gray-400 focus:ring-1 focus:ring-orange-500 focus:border-orange-500 sm:text-sm"
+                aria-label="Search products"
               />
-            </div>
+              <button
+                type="button"
+                onClick={handleSearchClick}
+                className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-orange-500 focus:outline-none"
+                aria-label="Search"
+              >
+                <Search className="h-5 w-5" />
+              </button>
+            </form>
           </div>
 
           {/* Right side - Icons */}
@@ -69,32 +99,44 @@ export default function Navbar({ onMenuToggle }: NavbarProps) {
               <Sparkles className="h-6 w-6" />
             </motion.a>
             
-            <motion.button
+            <motion.div
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="p-2 rounded-md text-white hover:text-orange-200 hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white"
-              aria-label="Wishlist"
             >
-              <Heart className="h-6 w-6" />
-            </motion.button>
+              <Link
+                href="/favorites"
+                className="p-2 rounded-md text-white hover:text-orange-200 hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white block"
+                aria-label="Wishlist"
+              >
+                <Heart className="h-6 w-6" />
+              </Link>
+            </motion.div>
             
-            <motion.button
+            <motion.div
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="p-2 rounded-md text-white hover:text-orange-200 hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white"
-              aria-label="Shopping cart"
             >
-              <ShoppingCart className="h-6 w-6" />
-            </motion.button>
+              <Link
+                href="/cart"
+                className="p-2 rounded-md text-white hover:text-orange-200 hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white block"
+                aria-label="Shopping cart"
+              >
+                <ShoppingCart className="h-6 w-6" />
+              </Link>
+            </motion.div>
             
-            <motion.button
+            <motion.div
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="p-2 rounded-md text-white hover:text-orange-200 hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white"
-              aria-label="Profile"
             >
-              <User className="h-6 w-6" />
-            </motion.button>
+              <Link
+                href="/profile"
+                className="p-2 rounded-md text-white hover:text-orange-200 hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white block"
+                aria-label="Profile"
+              >
+                <User className="h-6 w-6" />
+              </Link>
+            </motion.div>
           </div>
         </div>
       </div>
