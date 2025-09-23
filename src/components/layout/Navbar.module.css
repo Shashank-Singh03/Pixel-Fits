@@ -10,57 +10,57 @@
   transition: all 0.3s ease !important;
 }
 
-/* Default state - brown text on hero video */
+/* Default state - dark text for better contrast */
 .navbar * {
-  color: #8B4513 !important; /* Saddle Brown */
+  color: #1a1a1a !important; /* Dark gray/black */
 }
 
 .navbar button,
 .navbar a,
 .navbar div,
 .navbar span {
-  color: #8B4513 !important; /* Saddle Brown */
+  color: #1a1a1a !important; /* Dark gray/black */
 }
 
-/* Scrolled state - brown text on page content */
+/* Scrolled state - dark text on page content */
 .navbar.scrolled * {
-  color: #8B4513 !important; /* Saddle Brown */
+  color: #1a1a1a !important; /* Dark gray/black */
 }
 
 .navbar.scrolled button,
 .navbar.scrolled a,
 .navbar.scrolled div,
 .navbar.scrolled span {
-  color: #8B4513 !important; /* Saddle Brown */
+  color: #1a1a1a !important; /* Dark gray/black */
 }
 
 /* Search input styling */
 .searchInput {
   background: transparent !important;
-  border: 1px solid rgba(139, 69, 19, 0.3) !important; /* Brown border */
-  color: #8B4513 !important; /* Brown text */
-  backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(26, 26, 26, 0.3) !important; /* Dark border */
+  color: #1a1a1a !important; /* Dark text */
+  backdrop-filter: none !important;
 }
 
 .navbar.scrolled .searchInput {
-  border: 1px solid rgba(139, 69, 19, 0.4) !important; /* Darker brown border */
-  color: #8B4513 !important; /* Brown text */
+  border: 1px solid rgba(26, 26, 26, 0.4) !important; /* Darker border */
+  color: #1a1a1a !important; /* Dark text */
 }
 
 .searchInput::placeholder {
-  color: rgba(139, 69, 19, 0.6) !important; /* Brown placeholder */
+  color: rgba(26, 26, 26, 0.6) !important; /* Dark placeholder */
 }
 
 .navbar.scrolled .searchInput::placeholder {
-  color: rgba(139, 69, 19, 0.7) !important; /* Darker brown placeholder */
+  color: rgba(26, 26, 26, 0.7) !important; /* Darker placeholder */
 }
 
 /* Focus states */
 .searchInput:focus {
-  outline: 2px solid rgba(139, 69, 19, 0.4) !important; /* Brown outline */
+  outline: 2px solid rgba(26, 26, 26, 0.4) !important; /* Dark outline */
   outline-offset: 2px !important;
 }
 
 .navbar.scrolled .searchInput:focus {
-  outline: 2px solid rgba(139, 69, 19, 0.5) !important; /* Darker brown outline */
+  outline: 2px solid rgba(26, 26, 26, 0.5) !important; /* Darker outline */
 }

@@ -55,7 +55,7 @@ export default function Navbar({ onMenuToggle }: NavbarProps) {
       animate={{ y: 0 }}
       className={`${styles.navbar} ${isScrolled ? styles.scrolled : ""}`}
     >
-      <div className="max-w-7xl mx-auto px-0">
+      <div className="w-full px-0">
         <div className="flex justify-between items-center h-16">
           {/* Left side - Menu button and Logo */}
           <div className="flex items-center space-x-4">
