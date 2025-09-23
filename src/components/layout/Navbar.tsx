@@ -19,10 +19,19 @@ export default function Navbar({ onMenuToggle }: NavbarProps) {
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrolled = window.scrollY > window.innerHeight - 80
+      // Try to get hero element height, fallback to viewport height
+      const heroElement = document.querySelector('section[class*="h-screen"]') || 
+                         document.querySelector('.hero') ||
+                         document.querySelector('main > section:first-child')
+      
+      const heroHeight = heroElement ? heroElement.offsetHeight : window.innerHeight
+      const scrolled = window.scrollY > heroHeight - 80
       setIsScrolled(scrolled)
     }
 
+    // Initial check
+    handleScroll()
+    
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
@@ -86,7 +95,7 @@ export default function Navbar({ onMenuToggle }: NavbarProps) {
                         handleSearchSubmit(e)
                       }
                     }}
-                    className={`${styles['search-bar']} block w-full pl-10 pr-12 py-2 border rounded-md leading-5 bg-transparent backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-opacity-50 sm:text-sm`}
+                    className={`${styles.searchInput} block w-full pl-10 pr-12 py-2 rounded-md leading-5 sm:text-sm`}
                     aria-label="Search products"
                   />
                   <button

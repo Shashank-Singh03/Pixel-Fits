@@ -5,7 +5,7 @@ import HeroSlideshow from './HeroSlideshow'
 
 export default function HeroSection() {
   return (
-    <section className="relative w-full h-screen flex items-center justify-center overflow-hidden">
+    <section id="hero" className="hero relative w-full h-screen flex items-center justify-center overflow-hidden">
       {/* Fullscreen Video Background */}
       <HeroSlideshow />
 
