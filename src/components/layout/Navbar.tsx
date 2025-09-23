@@ -24,7 +24,7 @@ export default function Navbar({ onMenuToggle }: NavbarProps) {
                          document.querySelector('.hero') ||
                          document.querySelector('main > section:first-child')
       
-      const heroHeight = heroElement ? heroElement.offsetHeight : window.innerHeight
+      const heroHeight = heroElement ? (heroElement as HTMLElement).offsetHeight : window.innerHeight
       const scrolled = window.scrollY > heroHeight - 80
       setIsScrolled(scrolled)
     }
