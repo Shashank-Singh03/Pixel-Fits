@@ -10,57 +10,57 @@
   transition: all 0.3s ease !important;
 }
 
-/* Default state - white text on hero video */
+/* Default state - brown text on hero video */
 .navbar * {
-  color: white !important;
+  color: #8B4513 !important; /* Saddle Brown */
 }
 
 .navbar button,
 .navbar a,
 .navbar div,
 .navbar span {
-  color: white !important;
+  color: #8B4513 !important; /* Saddle Brown */
 }
 
-/* Scrolled state - dark text on page content */
+/* Scrolled state - brown text on page content */
 .navbar.scrolled * {
-  color: #111 !important;
+  color: #8B4513 !important; /* Saddle Brown */
 }
 
 .navbar.scrolled button,
 .navbar.scrolled a,
 .navbar.scrolled div,
 .navbar.scrolled span {
-  color: #111 !important;
+  color: #8B4513 !important; /* Saddle Brown */
 }
 
 /* Search input styling */
 .searchInput {
   background: transparent !important;
-  border: 1px solid rgba(255, 255, 255, 0.18) !important;
-  color: inherit !important;
+  border: 1px solid rgba(139, 69, 19, 0.3) !important; /* Brown border */
+  color: #8B4513 !important; /* Brown text */
   backdrop-filter: blur(8px) !important;
 }
 
 .navbar.scrolled .searchInput {
-  border: 1px solid rgba(0, 0, 0, 0.12) !important;
-  color: #111 !important;
+  border: 1px solid rgba(139, 69, 19, 0.4) !important; /* Darker brown border */
+  color: #8B4513 !important; /* Brown text */
 }
 
 .searchInput::placeholder {
-  color: rgba(255, 255, 255, 0.7) !important;
+  color: rgba(139, 69, 19, 0.6) !important; /* Brown placeholder */
 }
 
 .navbar.scrolled .searchInput::placeholder {
-  color: rgba(0, 0, 0, 0.5) !important;
+  color: rgba(139, 69, 19, 0.7) !important; /* Darker brown placeholder */
 }
 
 /* Focus states */
 .searchInput:focus {
-  outline: 2px solid rgba(255, 255, 255, 0.3) !important;
+  outline: 2px solid rgba(139, 69, 19, 0.4) !important; /* Brown outline */
   outline-offset: 2px !important;
 }
 
 .navbar.scrolled .searchInput:focus {
-  outline: 2px solid rgba(0, 0, 0, 0.2) !important;
+  outline: 2px solid rgba(139, 69, 19, 0.5) !important; /* Darker brown outline */
 }
