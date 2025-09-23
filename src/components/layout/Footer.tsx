@@ -2,9 +2,14 @@
 
 import { motion } from 'framer-motion'
 import { Facebook, Twitter, Instagram, Mail, Phone } from 'lucide-react'
+import { useEffect, useState } from 'react'
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear()
+  const [currentYear, setCurrentYear] = useState(2025)
+  
+  useEffect(() => {
+    setCurrentYear(new Date().getFullYear())
+  }, [])
 
   return (
     <motion.footer
@@ -97,7 +102,7 @@ export default function Footer() {
           transition={{ delay: 0.4 }}
           className="border-t border-amber-700 mt-3 pt-2 text-center"
         >
-          <p className="text-amber-200 text-sm">
+          <p className="text-amber-200 text-sm" suppressHydrationWarning>
             © {currentYear} Pixel Fits. All rights reserved.
           </p>
         </motion.div>
