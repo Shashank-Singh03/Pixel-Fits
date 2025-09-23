@@ -9,6 +9,11 @@ export async function GET(request: NextRequest) {
   try {
     console.log('API: Attempting to fetch products from database...')
     
+    // Check if Prisma client is properly initialized
+    if (!prisma) {
+      throw new Error('Prisma client not initialized')
+    }
+    
     const products = await prisma.product.findMany({
       orderBy: { createdAt: 'desc' }
     })
@@ -60,6 +65,11 @@ export async function GET(request: NextRequest) {
     return NextResponse.json(filteredProducts)
   } catch (error) {
     console.warn('API: Database error, falling back to JSON data:', error)
+    
+    // Check if it's a Prisma client initialization error
+    if (error instanceof Error && error.message.includes('PrismaClient')) {
+      console.warn('API: Prisma client initialization error, using JSON fallback')
+    }
     
     // Fallback to JSON data
     try {

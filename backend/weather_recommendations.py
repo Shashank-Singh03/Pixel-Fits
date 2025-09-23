@@ -17,7 +17,7 @@ app.add_middleware(
 )
 
 # OpenWeatherMap API configuration
-OPENWEATHER_API_KEY = os.getenv("OPENWEATHER_API_KEY", "your_api_key_here")
+OPENWEATHER_API_KEY = os.getenv("OPENWEATHER_API_KEY", "8a889dd61f8529981a8fbad0964beb60")
 OPENWEATHER_BASE_URL = "http://api.openweathermap.org/data/2.5/weather"
 
 def get_weather_by_city(city: str) -> Dict:

@@ -31,17 +31,50 @@ export default function SearchPage() {
       
       const response = await fetch(`/api/products?q=${encodeURIComponent(searchQuery)}`)
       if (!response.ok) {
-        throw new Error('Failed to search products')
+        console.warn('API failed, trying fallback search...')
+        // Fallback to client-side search using JSON data
+        await searchProductsFallback(searchQuery)
+        return
       }
       
       const data = await response.json()
       setProducts(Array.isArray(data) ? data : [])
     } catch (err) {
       console.error('Search error:', err)
-      setError('Failed to search products. Please try again.')
-      setProducts([])
+      // Try fallback search before showing error
+      try {
+        await searchProductsFallback(searchQuery)
+      } catch (fallbackErr) {
+        console.error('Fallback search also failed:', fallbackErr)
+        setError('Failed to search products. Please try again.')
+        setProducts([])
+      }
     } finally {
       setLoading(false)
+    }
+  }
+
+  const searchProductsFallback = async (searchQuery: string) => {
+    try {
+      // Import the JSON data directly
+      const productsData = await import('../../../../data/products-demo.json')
+      const allProducts = productsData.default || []
+      
+      // Filter products based on search query
+      const filteredProducts = allProducts.filter((product: Product) => {
+        const query = searchQuery.toLowerCase()
+        return (
+          product.title.toLowerCase().includes(query) ||
+          product.category.toLowerCase().includes(query) ||
+          (product.description && product.description.toLowerCase().includes(query))
+        )
+      })
+      
+      setProducts(filteredProducts)
+      console.log(`Fallback search found ${filteredProducts.length} products for "${searchQuery}"`)
+    } catch (err) {
+      console.error('Fallback search failed:', err)
+      throw err
     }
   }
 
