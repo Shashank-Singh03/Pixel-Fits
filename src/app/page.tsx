@@ -1,7 +1,6 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import Layout from '@/components/layout/Layout'
 import HeroSection from '@/components/home/HeroSection'
 import EvergreenSection from '@/components/home/EvergreenSection'
 import ProductGrid from '@/components/products/ProductGrid'
@@ -54,19 +53,19 @@ export default function Home() {
   }
 
   return (
-        <Layout>
-          <HeroSection />
-          {!loading && <EvergreenSection products={products} />}
+    <>
+      <HeroSection />
+      {!loading && <EvergreenSection products={products} />}
 
-          {/* Weather Widget */}
-          <div className="py-8 bg-white">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <WeatherWidget />
-            </div>
-          </div>
+      {/* Weather Widget */}
+      <div className="py-8 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <WeatherWidget />
+        </div>
+      </div>
 
-          {/* Filter Section */}
-          <div className="py-8 bg-gray-50 min-h-screen">
+      {/* Filter Section */}
+      <div className="py-8 bg-gray-50 min-h-screen">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between mb-6">
             <div>
@@ -94,6 +93,6 @@ export default function Home() {
         isOpen={isFilterOpen}
         onClose={() => setIsFilterOpen(false)}
       />
-    </Layout>
+    </>
   )
 }

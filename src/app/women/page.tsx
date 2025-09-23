@@ -1,7 +1,6 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import Layout from '@/components/layout/Layout'
 import ProductGrid from '@/components/products/ProductGrid'
 import FilterButton from '@/components/filters/FilterButton'
 import FilterPanel from '@/components/filters/FilterPanel'
@@ -54,7 +53,7 @@ export default function WomenPage() {
   }
 
   return (
-    <Layout>
+    <>
       <div className="py-8 bg-gray-50 min-h-screen">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between mb-6">
@@ -83,6 +82,6 @@ export default function WomenPage() {
         isOpen={isFilterOpen}
         onClose={() => setIsFilterOpen(false)}
       />
-    </Layout>
+    </>
   )
 }

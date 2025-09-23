@@ -3,7 +3,6 @@
 import { useState, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Upload, Camera, X, Sparkles, User, Ruler, Shirt } from 'lucide-react'
-import Layout from '@/components/layout/Layout'
 
 interface AnalysisResult {
   skinTone: string
@@ -97,7 +96,7 @@ export default function StyleAnalyzerPage() {
   }
 
   return (
-    <Layout>
+    <>
       <div className="min-h-screen bg-gradient-to-br from-indigo-50 to-purple-50 py-12">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
@@ -316,6 +315,6 @@ export default function StyleAnalyzerPage() {
           </AnimatePresence>
         </div>
       </div>
-    </Layout>
+    </>
   )
 }
