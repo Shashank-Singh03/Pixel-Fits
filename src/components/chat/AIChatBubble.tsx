@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { MessageCircle, X, Send, Bot } from 'lucide-react'
+import { generateAIResponse } from '@/lib/gemini'
 
 interface Message {
   id: string
@@ -33,18 +34,7 @@ export default function AIChatBubble() {
     scrollToBottom()
   }, [messages])
 
-  const mockAIResponse = (userMessage: string): string => {
-    const responses = [
-      "Based on your preferences, I'd recommend checking out our collection of cotton shirts and light kurtas for this weather.",
-      "For your skin tone and height, our blue jeans and white kurtas would look great! They're also evergreen pieces.",
-      "I suggest looking at our formal collection - we have some excellent blazers and suits that would be perfect for your needs.",
-      "Our AI recommendation system considers weather, skin tone, and height to suggest the best fits. Would you like me to show you some options?",
-      "That's a great choice! We have several items in that category. Let me help you find the perfect match.",
-      "I can help you with size recommendations, styling tips, or finding specific items. What would you like to know more about?"
-    ]
-    
-    return responses[Math.floor(Math.random() * responses.length)]
-  }
+  // Removed mockAIResponse function - now using real Gemini API
 
   const handleSendMessage = async () => {
     if (!inputText.trim()) return
@@ -60,17 +50,30 @@ export default function AIChatBubble() {
     setInputText('')
     setIsTyping(true)
 
-    // Simulate AI response delay
-    setTimeout(() => {
+    try {
+      // Call real Gemini API
+      const aiResponseText = await generateAIResponse(inputText)
+      
       const aiResponse: Message = {
         id: (Date.now() + 1).toString(),
-        text: mockAIResponse(inputText),
+        text: aiResponseText,
         isUser: false,
         timestamp: new Date()
       }
       setMessages(prev => [...prev, aiResponse])
+    } catch (error) {
+      console.error('Error getting AI response:', error)
+      // Fallback response
+      const fallbackResponse: Message = {
+        id: (Date.now() + 1).toString(),
+        text: "I'm sorry, I'm having trouble connecting right now. Please try again in a moment!",
+        isUser: false,
+        timestamp: new Date()
+      }
+      setMessages(prev => [...prev, fallbackResponse])
+    } finally {
       setIsTyping(false)
-    }, 1000)
+    }
   }
 
   const handleKeyPress = (e: React.KeyboardEvent) => {
