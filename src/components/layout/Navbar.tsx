@@ -5,6 +5,7 @@ import { motion } from 'framer-motion'
 import { Menu, Search, ShoppingCart, Heart, User, Sparkles } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
+import WeatherRecommendations from '../weather/WeatherRecommendations'
 
 interface NavbarProps {
   onMenuToggle: () => void
@@ -87,17 +88,20 @@ export default function Navbar({ onMenuToggle }: NavbarProps) {
             </form>
           </div>
 
-          {/* Right side - Icons */}
-          <div className="flex items-center space-x-4">
-            <motion.a
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              href="/style-analyzer"
-              className="p-2 rounded-md text-white hover:text-orange-200 hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white"
-              aria-label="AI Style Analyzer"
-            >
-              <Sparkles className="h-6 w-6" />
-            </motion.a>
+              {/* Right side - Icons */}
+              <div className="flex items-center space-x-4">
+                {/* Weather Recommendations */}
+                <WeatherRecommendations />
+                
+                <motion.a
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  href="/style-analyzer"
+                  className="p-2 rounded-md text-white hover:text-orange-200 hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white"
+                  aria-label="AI Style Analyzer"
+                >
+                  <Sparkles className="h-6 w-6" />
+                </motion.a>
             
             <motion.div
               whileHover={{ scale: 1.05 }}

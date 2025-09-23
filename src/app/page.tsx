@@ -6,7 +6,6 @@ import EvergreenSection from '@/components/home/EvergreenSection'
 import ProductGrid from '@/components/products/ProductGrid'
 import FilterButton from '@/components/filters/FilterButton'
 import FilterPanel from '@/components/filters/FilterPanel'
-import WeatherWidget from '@/components/weather/WeatherWidget'
 import { Product, FilterOptions } from '@/types'
 import { getRecommendedProducts } from '@/lib/recommendations'
 import { getProducts } from '@/lib/products'
@@ -57,12 +56,6 @@ export default function Home() {
       <HeroSection />
       {!loading && <EvergreenSection products={products} />}
 
-      {/* Weather Widget */}
-      <div className="py-8 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <WeatherWidget />
-        </div>
-      </div>
 
       {/* Filter Section */}
       <div className="py-8 bg-gray-50 min-h-screen">
