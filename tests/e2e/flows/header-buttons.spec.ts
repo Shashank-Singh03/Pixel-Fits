@@ -60,7 +60,6 @@ test.describe('Header Buttons', () => {
   })
 
   test('should not submit empty search', async ({ page }) => {
-    const searchInput = page.locator('[aria-label="Search products"]')
     const searchButton = page.locator('[aria-label="Search"]')
     
     await searchButton.click()

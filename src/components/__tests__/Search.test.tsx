@@ -1,4 +1,4 @@
-import { render, screen, fireEvent, waitFor } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import { useRouter } from 'next/navigation'
 import SearchPage from '../../app/search/page'
 
@@ -9,7 +9,7 @@ jest.mock('next/navigation', () => ({
 
 // Mock ProductGrid
 jest.mock('../products/ProductGrid', () => {
-  return function MockProductGrid({ products }: { products: any[] }) {
+  return function MockProductGrid({ products }: { products: Array<{ title: string; [key: string]: any }> }) {
     return (
       <div data-testid="product-grid">
         {products.map((product, index) => (

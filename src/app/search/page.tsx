@@ -64,7 +64,7 @@ export default function SearchPage() {
           
           {query && (
             <p className="text-lg text-gray-600">
-              Showing results for: <span className="font-semibold text-orange-600">"{query}"</span>
+              Showing results for: <span className="font-semibold text-orange-600">&ldquo;{query}&rdquo;</span>
             </p>
           )}
         </motion.div>

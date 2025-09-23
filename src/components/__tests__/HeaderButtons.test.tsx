@@ -9,7 +9,7 @@ jest.mock('next/navigation', () => ({
 
 // Mock next/link
 jest.mock('next/link', () => {
-  return function MockLink({ children, href, ...props }: any) {
+  return function MockLink({ children, href, ...props }: { children: React.ReactNode; href: string; [key: string]: any }) {
     return (
       <a href={href} {...props}>
         {children}
@@ -92,7 +92,6 @@ describe('HeaderButtons', () => {
     const mockOnMenuToggle = jest.fn()
     render(<Navbar onMenuToggle={mockOnMenuToggle} />)
     
-    const searchInput = screen.getByLabelText('Search products')
     const searchButton = screen.getByLabelText('Search')
     
     // Try to submit empty search
