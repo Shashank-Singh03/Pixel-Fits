@@ -11,10 +11,13 @@ export async function POST(request: NextRequest) {
     const apiKey = process.env.GEMINI_API_KEY
     
     if (!apiKey) {
+      console.error('Gemini API key not found in environment variables')
       return NextResponse.json({ error: 'Gemini API key not configured' }, { status: 500 })
     }
 
-    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${apiKey}`, {
+    console.log('Gemini API key found, making request...')
+
+    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -33,16 +36,20 @@ Please provide a helpful, friendly response about fashion, styling, or our produ
     })
 
     if (!response.ok) {
-      throw new Error(`Gemini API error: ${response.status}`)
+      const errorText = await response.text()
+      console.error(`Gemini API error: ${response.status}`, errorText)
+      throw new Error(`Gemini API error: ${response.status} - ${errorText}`)
     }
 
     const data = await response.json()
+    console.log('Gemini API response received:', data)
     
     if (data.candidates && data.candidates.length > 0) {
       return NextResponse.json({ 
         response: data.candidates[0].content.parts[0].text 
       })
     } else {
+      console.error('No candidates in Gemini response:', data)
       throw new Error('No response from Gemini API')
     }
   } catch (error) {

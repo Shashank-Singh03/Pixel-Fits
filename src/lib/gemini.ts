@@ -22,18 +22,20 @@ export async function generateAIResponse(userMessage: string): Promise<string> {
       body: JSON.stringify({ message: userMessage })
     })
 
-    if (!response.ok) {
-      throw new Error(`API error: ${response.status}`)
-    }
-
     const data = await response.json()
+    
+    if (!response.ok) {
+      console.error('API error:', data)
+      // Return fallback response instead of throwing error
+      return data.fallback || getFallbackResponse(userMessage)
+    }
     
     if (data.response) {
       return data.response
     } else if (data.fallback) {
       return data.fallback
     } else {
-      throw new Error('No response from API')
+      return getFallbackResponse(userMessage)
     }
   } catch (error) {
     console.error('Error calling Gemini API:', error)
