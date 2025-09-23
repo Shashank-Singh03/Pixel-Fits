@@ -54,7 +54,7 @@ export default function KidsPage() {
 
   return (
     <>
-      <div className="py-8 bg-gray-50 min-h-screen">
+      <div className="pt-20 pb-8 bg-gray-50 min-h-screen">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between mb-6">
             <div>
