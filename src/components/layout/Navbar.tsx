@@ -32,30 +32,30 @@ export default function Navbar({ onMenuToggle }: NavbarProps) {
     <motion.nav
       initial={{ y: -100 }}
       animate={{ y: 0 }}
-      className="bg-orange-500 shadow-lg sticky top-0 z-50"
+      className="absolute top-0 left-0 right-0 z-50 bg-transparent backdrop-blur-sm"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Left side - Menu button and Logo */}
           <div className="flex items-center space-x-4">
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={onMenuToggle}
-              className="p-2 rounded-md text-white hover:text-orange-200 hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white"
-              aria-label="Toggle menu"
-            >
-              <Menu className="h-6 w-6" />
-            </motion.button>
-            
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="text-2xl font-bold text-white cursor-pointer"
-              onClick={() => window.location.href = '/'}
-            >
-              Pixel Fits
-            </motion.div>
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  onClick={onMenuToggle}
+                  className="p-2 rounded-md text-white hover:text-gray-200 hover:bg-white hover:bg-opacity-20 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white transition-all duration-200"
+                  aria-label="Toggle menu"
+                >
+                  <Menu className="h-6 w-6" />
+                </motion.button>
+                
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  className="text-2xl font-bold text-white cursor-pointer hover:text-gray-200 transition-colors duration-200"
+                  onClick={() => window.location.href = '/'}
+                >
+                  Pixel Fits
+                </motion.div>
           </div>
 
           {/* Center - Search */}
@@ -64,27 +64,27 @@ export default function Navbar({ onMenuToggle }: NavbarProps) {
               <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                 <Search className="h-5 w-5 text-gray-400" />
               </div>
-              <input
-                type="text"
-                placeholder="Search for products..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') {
-                    handleSearchSubmit(e)
-                  }
-                }}
-                className="block w-full pl-10 pr-12 py-2 border border-gray-300 rounded-md leading-5 bg-white placeholder-gray-500 focus:outline-none focus:placeholder-gray-400 focus:ring-1 focus:ring-orange-500 focus:border-orange-500 sm:text-sm"
-                aria-label="Search products"
-              />
-              <button
-                type="button"
-                onClick={handleSearchClick}
-                className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-orange-500 focus:outline-none"
-                aria-label="Search"
-              >
-                <Search className="h-5 w-5" />
-              </button>
+                  <input
+                    type="text"
+                    placeholder="Search for products..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        handleSearchSubmit(e)
+                      }
+                    }}
+                    className="block w-full pl-10 pr-12 py-2 border border-white border-opacity-30 rounded-md leading-5 bg-white bg-opacity-90 backdrop-blur-sm placeholder-gray-600 focus:outline-none focus:placeholder-gray-500 focus:ring-2 focus:ring-white focus:ring-opacity-50 focus:border-white sm:text-sm"
+                    aria-label="Search products"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleSearchClick}
+                    className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-600 hover:text-gray-800 focus:outline-none transition-colors duration-200"
+                    aria-label="Search"
+                  >
+                    <Search className="h-5 w-5" />
+                  </button>
             </form>
           </div>
 
@@ -97,50 +97,50 @@ export default function Navbar({ onMenuToggle }: NavbarProps) {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   href="/style-analyzer"
-                  className="p-2 rounded-md text-white hover:text-orange-200 hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white"
+                  className="p-2 rounded-md text-white hover:text-gray-200 hover:bg-white hover:bg-opacity-20 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white transition-all duration-200"
                   aria-label="AI Style Analyzer"
                 >
                   <Sparkles className="h-6 w-6" />
                 </motion.a>
-            
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <Link
-                href="/favorites"
-                className="p-2 rounded-md text-white hover:text-orange-200 hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white block"
-                aria-label="Wishlist"
-              >
-                <Heart className="h-6 w-6" />
-              </Link>
-            </motion.div>
-            
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <Link
-                href="/cart"
-                className="p-2 rounded-md text-white hover:text-orange-200 hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white block"
-                aria-label="Shopping cart"
-              >
-                <ShoppingCart className="h-6 w-6" />
-              </Link>
-            </motion.div>
-            
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <Link
-                href="/profile"
-                className="p-2 rounded-md text-white hover:text-orange-200 hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white block"
-                aria-label="Profile"
-              >
-                <User className="h-6 w-6" />
-              </Link>
-            </motion.div>
+                
+                <motion.div
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  <Link
+                    href="/favorites"
+                    className="p-2 rounded-md text-white hover:text-gray-200 hover:bg-white hover:bg-opacity-20 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white block transition-all duration-200"
+                    aria-label="Wishlist"
+                  >
+                    <Heart className="h-6 w-6" />
+                  </Link>
+                </motion.div>
+                
+                <motion.div
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  <Link
+                    href="/cart"
+                    className="p-2 rounded-md text-white hover:text-gray-200 hover:bg-white hover:bg-opacity-20 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white block transition-all duration-200"
+                    aria-label="Shopping cart"
+                  >
+                    <ShoppingCart className="h-6 w-6" />
+                  </Link>
+                </motion.div>
+                
+                <motion.div
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  <Link
+                    href="/profile"
+                    className="p-2 rounded-md text-white hover:text-gray-200 hover:bg-white hover:bg-opacity-20 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white block transition-all duration-200"
+                    aria-label="Profile"
+                  >
+                    <User className="h-6 w-6" />
+                  </Link>
+                </motion.div>
           </div>
         </div>
       </div>
