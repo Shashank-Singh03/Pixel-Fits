@@ -1,11 +1,12 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { Menu, Search, ShoppingCart, Heart, User, Sparkles } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import WeatherRecommendations from '../weather/WeatherRecommendations'
+import styles from './Navbar.module.css'
 
 interface NavbarProps {
   onMenuToggle: () => void
@@ -13,7 +14,18 @@ interface NavbarProps {
 
 export default function Navbar({ onMenuToggle }: NavbarProps) {
   const [searchQuery, setSearchQuery] = useState('')
+  const [isScrolled, setIsScrolled] = useState(false)
   const router = useRouter()
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrolled = window.scrollY > window.innerHeight - 80
+      setIsScrolled(scrolled)
+    }
+
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault()
@@ -32,7 +44,7 @@ export default function Navbar({ onMenuToggle }: NavbarProps) {
     <motion.nav
       initial={{ y: -100 }}
       animate={{ y: 0 }}
-      className="absolute top-0 left-0 right-0 z-50 bg-transparent backdrop-blur-sm"
+      className={`${styles.navbar} ${isScrolled ? styles.scrolled : ""}`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
@@ -74,7 +86,7 @@ export default function Navbar({ onMenuToggle }: NavbarProps) {
                         handleSearchSubmit(e)
                       }
                     }}
-                    className="block w-full pl-10 pr-12 py-2 border border-white border-opacity-30 rounded-md leading-5 bg-white bg-opacity-90 backdrop-blur-sm placeholder-gray-600 focus:outline-none focus:placeholder-gray-500 focus:ring-2 focus:ring-white focus:ring-opacity-50 focus:border-white sm:text-sm"
+                    className={`${styles['search-bar']} block w-full pl-10 pr-12 py-2 border rounded-md leading-5 bg-transparent backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-opacity-50 sm:text-sm`}
                     aria-label="Search products"
                   />
                   <button
