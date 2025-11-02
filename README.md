@@ -1,220 +1,222 @@
-# Pixel Fits - AI-Powered Fashion E-commerce Platform
+# PixelFit 👗
 
-A modern, responsive fashion e-commerce platform built with Next.js 15, featuring AI-powered recommendations, weather-aware filtering, and a beautiful user interface.
+India's first AI-powered fashion app for personalized styling for brown skin tones.
 
-## ✨ Features
+## 🌟 Features
 
-### 🎯 Core Features
-- **AI-Powered Recommendations**: Smart product suggestions based on skin tone, height, weather, and preferences
-- **Weather-Aware Filtering**: Real-time weather integration to suggest appropriate clothing
-- **Smart Filtering System**: Filter by category, skin tone, height, weather, and evergreen status
-- **Responsive Design**: Beautiful UI that works on all devices
-- **Interactive Chat Assistant**: AI-powered chat bubble for customer support
-
-### 🛍️ E-commerce Features
-- **Product Catalog**: 20+ demo products with high-quality images
-- **Evergreen Collection**: Curated timeless pieces that never go out of style
-- **Category Navigation**: Men, Women, Kids, and Evergreen sections
-- **Product Search**: Intelligent search functionality
-- **Wishlist & Cart**: Add products to wishlist and shopping cart
-
-### 🎨 UI/UX Features
-- **Framer Motion Animations**: Smooth transitions and micro-interactions
-- **Modern Design**: Clean, minimalist interface with Tailwind CSS
-- **Accessibility**: WCAG 2.1 AA compliant
-- **Performance Optimized**: Lazy loading, code splitting, and optimized images
+- **AI-Powered Style Analyzer**: Upload your photo and get personalized fashion recommendations based on your skin tone, height, and body type
+- **AI Chat Assistant**: Real-time fashion advice powered by Google Gemini AI
+- **Weather-Based Recommendations**: Get outfit suggestions based on current weather in Indian cities
+- **Smart Search**: Search products with filters (category, price, color, size)
+- **Product Categories**: Men, Women, Kids, and Evergreen collections
+- **Modern UI**: Luxury Zara × Disney inspired hero section with fullscreen video backgrounds
+- **Responsive Design**: Works seamlessly on desktop, tablet, and mobile devices
 
 ## 🚀 Tech Stack
 
-- **Framework**: Next.js 15 (App Router)
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS
-- **Animations**: Framer Motion
-- **Database**: Prisma ORM with SQLite (dev) / PostgreSQL (production)
-- **APIs**: OpenWeather API, Gemini AI
-- **Testing**: Jest (unit tests), Playwright (E2E tests)
-- **Icons**: Lucide React
+### Frontend
+- **Next.js 15.5** - React framework with App Router and Turbopack
+- **React 19** - Latest React with Server Components
+- **TypeScript** - Type-safe development
+- **Tailwind CSS 4** - Utility-first CSS framework
+- **Framer Motion** - Smooth animations
+- **Lucide React** - Beautiful icons
+
+### Backend
+- **FastAPI** - Python backend for image analysis
+- **Prisma** - Database ORM
+- **SQLite** - Local database
+
+### APIs
+- **Google Gemini AI** - AI chat and recommendations
+- **OpenWeather API** - Weather-based outfit suggestions
 
 ## 📦 Installation
 
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd pixelfit
-   ```
+### Prerequisites
+- Node.js 20+ and npm
+- Python 3.9+
+- Git
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
+### Frontend Setup
 
-3. **Set up environment variables**
-   ```bash
-   cp .env.example .env
-   ```
-   
-   Add your API keys to `.env`:
-   ```env
-   DATABASE_URL="file:./dev.db"
-   OPENWEATHER_API_KEY="your_openweather_api_key"
-   GEMINI_API_KEY="your_gemini_api_key"
-   ```
-
-4. **Set up the database**
-   ```bash
-   npx prisma generate
-   npx prisma db push
-   npx tsx prisma/seed.ts
-   ```
-
-5. **Start the development server**
-   ```bash
-   npm run dev
-   ```
-
-6. **Open your browser**
-   Navigate to [http://localhost:3000](http://localhost:3000)
-
-## 🧪 Testing
-
-### Unit Tests
 ```bash
-npm test
+# Clone the repository
+git clone https://github.com/YOUR_USERNAME/pixelfit.git
+cd pixelfit
+
+# Install dependencies
+npm install
+
+# Set up environment variables
+# Create .env file with:
+# DATABASE_URL="file:./dev.db"
+# OPENWEATHER_API_KEY="your_openweather_api_key"
+# GEMINI_API_KEY="your_gemini_api_key"
+
+# Run Prisma migrations
+npx prisma generate
+npx prisma db push
+
+# Start the development server
+npm run dev
 ```
 
-### E2E Tests
+The application will be available at `http://localhost:3000`
+
+### Backend Setup (FastAPI)
+
 ```bash
-npm run test:e2e
+# Navigate to backend directory
+cd backend
+
+# Create virtual environment
+python -m venv venv
+
+# Activate virtual environment
+# On Windows:
+venv\Scripts\activate
+# On macOS/Linux:
+source venv/bin/activate
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Start the backend server
+uvicorn main:app --reload --port 8000
 ```
 
-### Run All Tests
-```bash
-npm run test:all
+The backend API will be available at `http://localhost:8000`
+
+## 🔑 API Keys Required
+
+1. **OpenWeather API**: Get your free API key from [OpenWeather](https://openweathermap.org/api)
+2. **Google Gemini API**: Get your API key from [Google AI Studio](https://makersuite.google.com/app/apikey)
+
+Add these to your `.env` file in the project root.
+
+## 📁 Project Structure
+
+```
+pixelfit/
+├── src/
+│   ├── app/                    # Next.js app directory
+│   │   ├── api/               # API routes
+│   │   ├── men/               # Men's category page
+│   │   ├── women/             # Women's category page
+│   │   ├── kids/              # Kids' category page
+│   │   ├── evergreen/         # Evergreen collection page
+│   │   ├── style-analyzer/    # AI style analyzer page
+│   │   ├── search/            # Search page
+│   │   ├── cart/              # Shopping cart page
+│   │   ├── favorites/         # Favorites page
+│   │   └── profile/           # User profile page
+│   ├── components/            # React components
+│   │   ├── chat/             # AI chat bubble
+│   │   ├── filters/          # Filter components
+│   │   ├── home/             # Homepage components
+│   │   ├── layout/           # Layout components
+│   │   ├── products/         # Product components
+│   │   ├── ui/               # UI components
+│   │   └── weather/          # Weather components
+│   └── lib/                  # Utility functions
+├── backend/                   # FastAPI backend
+│   ├── main.py               # Main FastAPI app
+│   ├── weather_recommendations.py  # Weather API
+│   └── requirements.txt
+├── public/                   # Static assets
+│   └── videos/              # Hero section videos
+├── data/                    # Mock data
+│   └── products-demo.json
+└── prisma/                  # Database schema
+    └── schema.prisma
 ```
 
-## 🎯 Recommendation Algorithm
+## 🎨 Key Features Explained
 
-The platform uses a sophisticated rule-based scoring system:
+### AI Style Analyzer
+Upload your photo to get personalized recommendations based on:
+- **Skin Tone Analysis**: Optimized for Indian/brown skin tones
+- **Height & Body Type**: Tailored suggestions for your physique
+- **Fashion Trends**: Mix of traditional Indian wear and modern fashion
 
-- **Skin Tone Match**: +3 points
-- **Height Match**: +2 points  
-- **Weather Match**: +3 points
-- **Evergreen Status**: +1 point
-- **Category Match**: +1 point
+### AI Chat Assistant
+- Real-time fashion advice using Google Gemini AI
+- Context-aware responses about Indian fashion
+- Skin tone and weather-based recommendations
+- Fallback responses for offline functionality
 
-Products are sorted by their recommendation score to show the most relevant items first.
+### Weather-Based Recommendations
+- Real-time weather data for major Indian cities
+- Temperature-appropriate outfit suggestions
+- Seasonal fashion recommendations
 
-## 🌤️ Weather Integration
+## 🛠️ Available Scripts
 
-- **Real-time Weather**: Fetches current weather data from OpenWeather API
-- **Weather Categories**: Hot (>25°C), Mild (15-25°C), Cold (<15°C)
-- **Smart Suggestions**: Recommends appropriate clothing based on weather conditions
-- **Fallback Support**: Works with mock data when API keys are not provided
+- `npm run dev` - Start development server with Turbopack
+- `npm run build` - Build production bundle
+- `npm start` - Start production server
+- `npm run lint` - Run ESLint
 
-## 🎨 Design System
+## 🌈 Color Palette
 
-### Colors
 - **Primary**: Indigo (#4F46E5)
-- **Secondary**: Purple (#7C3AED)
-- **Accent**: Yellow (#F59E0B)
-- **Neutral**: Gray scale
-
-### Typography
-- **Headings**: Bold, modern sans-serif
-- **Body**: Clean, readable text
-- **Sizes**: Responsive typography scale
-
-### Components
-- **Cards**: Rounded corners, subtle shadows
-- **Buttons**: Hover effects, smooth transitions
-- **Forms**: Clean inputs with focus states
-- **Navigation**: Intuitive sidebar and top navigation
+- **Accent**: Orange/Amber (Indian flag inspired)
+- **Neutral**: Brown tones for text and UI elements
+- **Background**: White with gradient overlays
 
 ## 📱 Responsive Design
 
-- **Mobile First**: Optimized for mobile devices
-- **Breakpoints**: sm (640px), md (768px), lg (1024px), xl (1280px)
-- **Touch Friendly**: Large touch targets, swipe gestures
-- **Performance**: Optimized for mobile networks
+The application is fully responsive and optimized for:
+- Desktop (1920px+)
+- Laptop (1280px - 1919px)
+- Tablet (768px - 1279px)
+- Mobile (320px - 767px)
 
-## ♿ Accessibility
+## 🔒 Security
 
-- **WCAG 2.1 AA Compliant**: Meets accessibility standards
-- **Keyboard Navigation**: Full keyboard support
-- **Screen Reader Support**: Proper ARIA labels and semantic HTML
-- **Color Contrast**: High contrast ratios for readability
-- **Focus Management**: Clear focus indicators
+- Environment variables for sensitive API keys
+- Server-side API routes for secure API calls
+- `.gitignore` configured to exclude sensitive files
+- Client-side API key protection
 
-## 🚀 Performance
+## 🚀 Deployment
 
-- **Code Splitting**: Automatic code splitting with Next.js
-- **Image Optimization**: Lazy loading and optimized images
-- **Bundle Analysis**: Optimized bundle size
-- **Caching**: Efficient data caching strategies
-- **Lighthouse Score**: 90+ performance score
+### Vercel (Recommended)
+1. Push your code to GitHub
+2. Connect your repository to [Vercel](https://vercel.com)
+3. Add environment variables in Vercel dashboard
+4. Deploy!
 
-## 🔧 Development
-
-### Project Structure
-```
-src/
-├── app/                 # Next.js app directory
-├── components/          # React components
-│   ├── layout/         # Layout components
-│   ├── home/           # Homepage components
-│   ├── products/       # Product components
-│   ├── filters/        # Filter components
-│   ├── chat/           # Chat components
-│   └── weather/        # Weather components
-├── lib/                # Utility functions
-├── types/              # TypeScript types
-└── data/               # Demo data
-```
-
-### Available Scripts
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run start` - Start production server
-- `npm run lint` - Run ESLint
-- `npm test` - Run unit tests
-- `npm run test:e2e` - Run E2E tests
-
-## 🌟 Features in Detail
-
-### AI Chat Assistant
-- **Smart Responses**: Context-aware AI responses
-- **Mock Integration**: Works without API keys
-- **Real-time Chat**: Instant message responses
-- **Fashion Expertise**: Specialized in fashion recommendations
-
-### Filter System
-- **Advanced Filters**: Multiple filter combinations
-- **Real-time Updates**: Instant filter results
-- **Weather Integration**: Weather-based suggestions
-- **User Preferences**: Personalized filtering
-
-### Product Management
-- **Rich Product Data**: Detailed product information
-- **Image Gallery**: High-quality product images
-- **Price Display**: Clear pricing information
-- **Availability**: Stock status indicators
-
-## 📄 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
+### Other Platforms
+The application can be deployed on any platform that supports Next.js 15:
+- Netlify
+- Railway
+- AWS Amplify
+- DigitalOcean App Platform
 
 ## 🤝 Contributing
 
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests for new features
-5. Submit a pull request
+This is a personal project, but suggestions and feedback are welcome!
 
-## 📞 Support
+## 📄 License
 
-For support, email support@pixelfits.com or create an issue in the repository.
+This project is private and proprietary.
+
+## 👤 Author
+
+**Your Name**
+- GitHub: [@YOUR_USERNAME](https://github.com/YOUR_USERNAME)
+
+## 🙏 Acknowledgments
+
+- Google Gemini AI for AI-powered chat
+- OpenWeather for weather data
+- Vercel for Next.js framework
+- FastAPI for backend framework
+- Tailwind CSS for styling
+- Framer Motion for animations
 
 ---
 
-**Pixel Fits** - Your Style. Perfectly Fitted. ✨
+Made with ❤️ for Indian fashion enthusiasts
