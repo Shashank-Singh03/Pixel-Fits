@@ -1,15 +1,10 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
+import { Geist, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import Layout from "@/components/layout/Layout";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
   subsets: ["latin"],
 });
 
@@ -20,8 +15,8 @@ const playfairDisplay = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Pixel Fits - AI-Powered Fashion",
-  description: "Celebrating Indian Heritage Through AI-Powered Style",
+  title: "Pixel Fits - AI-Powered Fashion for India",
+  description: "Demand-driven fashion personalized for Indian skin tones, body types, and cities. Get styled by AI, order from local stores.",
 };
 
 export default function RootLayout({
@@ -31,9 +26,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} ${playfairDisplay.variable} antialiased`}
-      >
+      <body className={`${geistSans.variable} ${playfairDisplay.variable} antialiased`}>
         <Layout>
           {children}
         </Layout>
